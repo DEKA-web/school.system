@@ -21,16 +21,18 @@ mongoose.connect(dbURI)
 const authRoutes = require('./routes/authRoutes');
 app.use('/api/auth', authRoutes);
 
-// Maalinta 4: Core Features Routes
+// Core Features Routes
 app.use('/api/classes', require('./routes/classRoutes'));
 app.use('/api/attendance', require('./routes/attendanceRoutes'));
 app.use('/api/grades', require('./routes/gradeRoutes'));
 app.use('/api/students', require('./routes/studentRoutes'));
 
+// Root Route
 app.get('/', (req, res) => {
   res.send('School Management System API is running...');
 });
 
+// Start Server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server-ku wuxuu ka shaqaynayaa Port: ${PORT}`);
